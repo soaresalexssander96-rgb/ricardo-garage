@@ -96,7 +96,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .con{background:var(--floor);color:#fff}
 .con .duo{display:grid}
-.con .foto{background:var(--red);padding-top:44px;overflow:hidden}.con .foto img{display:block;width:min(88%,460px);margin-inline:auto}
+.con .foto{overflow:hidden;background:#2a2526}.con .foto img{display:block;width:100%;height:auto}
 .con .lado{padding:48px var(--g) 64px;max-width:680px}
 .con .lado>p{margin:14px 0 28px;max-width:46ch;color:#e9dcd8}
 .seg{display:flex;gap:8px;border:0;margin:0 0 18px;padding:0}
@@ -109,7 +109,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .cp textarea{min-height:96px;resize:vertical}
 .duplo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .con .btn{width:100%}
-@media(min-width:900px){.con .duo{grid-template-columns:1fr 1fr;align-items:stretch}.con .foto{display:flex;align-items:flex-end;padding-top:72px}.con .foto img{width:min(86%,580px)}.con .lado{padding:88px var(--g) 88px 6vw}}
+@media(min-width:900px){.con .duo{grid-template-columns:1fr 1fr;align-items:stretch}.con .foto{position:relative;min-height:min(50vw,820px)}.con .foto img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 0}.con .lado{padding:88px var(--g) 88px 6vw}}
 footer{background:var(--floor);color:#e9dcd8;border-top:1px solid #ffffff26;padding-block:44px 104px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center}
 footer img{width:170px}footer .inf{flex:1 1 260px}footer a{display:inline-block;padding:6px 0;text-underline-offset:4px}
@@ -117,7 +117,7 @@ footer img{width:170px}footer .inf{flex:1 1 260px}footer a{display:inline-block;
 .zap:hover{background:#0c7039}.zap svg{width:30px;height:30px}.zap.on{opacity:1;visibility:visible;transform:none}
 </style>
 <section class="con" id="contato"><div class="duo">
- <div class="foto"><img src="img/ricardo-desenho.svg" alt="Caricatura do Ricardo de jaqueta de motociclista, sorrindo e fazendo joia" loading="lazy"></div>
+ <div class="foto"><img src="img/ricardo-garage.jpg" width="1215" height="1295" alt="Ilustração do Ricardo de braços cruzados na oficina, com a camisa da Ricardo Garage" loading="lazy"></div>
  <div class="lado"><h2>Quem atende é o Ricardo</h2><p>Conte o que você procura ou o que quer vender. O botão abre o WhatsApp com a mensagem pronta.</p>
   <form id="fc"><fieldset class="seg"><label><input type="radio" name="q" id="q-c" value="c" checked>Quero comprar</label><label><input type="radio" name="q" id="q-v" value="v">Quero vender</label></fieldset>
   <label class="cp">Seu nome<input id="c-nome" autocomplete="name"></label>
