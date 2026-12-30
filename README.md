@@ -1,10 +1,15 @@
-RICARDO GARAGE: colocar no ar com domínio próprio
+# Ricardo Garage
 
-1. Crie um projeto em supabase.com.
-2. Abra supabase.sql, troque EMAIL_DO_RICARDO pelo e-mail dele e rode no SQL Editor.
-3. Em Authentication > Users, crie o usuário do Ricardo com o mesmo e-mail e uma senha.
-4. Em index.html, procure "const SUPABASE" e preencha url e key
-   (Project Settings > API: Project URL e chave pública "anon"/"publishable". Nunca use a chave "service_role").
-5. Suba a pasta inteira na hospedagem (Vercel, Netlify, Hostinger...).
+Site no ar: https://ricardogarage.vercel.app (área do dono em `/#dono`).
 
-O Ricardo entra em seudominio.com.br/#dono com e-mail e senha.
+- `index.html`: o site e a área do dono
+- `api/foto.js`: entrega as fotos dos veículos
+- `firestore.rules`: regras de segurança (copiar em Firebase > Firestore > Regras)
+
+## Liberar um dono
+
+1. Firebase > Authentication > Adicionar usuário (e-mail e senha).
+2. Copie o UID dele.
+3. Firestore > coleção `donos` > Adicionar documento, com o UID como ID do documento.
+
+Só quem está em `donos` consegue publicar.

@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dono() {
+      return request.auth != null && exists(/databases/$(database)/documents/donos/$(request.auth.uid));
+    }
+    // Estoque: todos veem, só o dono altera.
+    match /veiculos/{id} {
+      allow read: if true;
+      allow write: if dono();
+    }
+    match /fotos/{id} {
+      allow get: if true;
+      allow create: if dono() && request.resource.data.b.size() < 1000000;
+      allow delete: if dono();
+    }
+    // Quem é dono: cadastrado só pelo console do Firebase.
+    match /donos/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    // Todo o resto fica fechado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -211,9 +211,8 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
 <script>
 {
 /* ============ CONFIGURAÇÃO ============
-   Em hospedagem própria (fora do Claude), preencha com os dados do seu projeto Supabase.
-   Vazio = usa o banco de dados do próprio Claude. */
-const SUPABASE = {url:'', key:''};
+   Projeto do Firebase. Estes dados são públicos por natureza: quem protege é o arquivo firestore.rules. */
+const FIREBASE = {projeto:'escala5x2-2c575', chave:'AIzaSyCSxrJfs5VerRt5pXvGbX_5WD8gpvi8rV4'};
 const FONE = '5546999418107';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -223,7 +222,7 @@ const dig = s => String(s ?? '').replace(/\D/g, '');
 const wa = t => `https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
 const nome = v => [v.marca, v.modelo].filter(Boolean).join(' ') || 'Veículo';
 const preco = v => v.preco ? 'R$ ' + num(v.preco) : 'Consulte o valor';
-const foto = r => { r = String(r ?? ''); return /^img\/[\w.-]+$/.test(r) || /^https:\/\//.test(r) || /^data:image\//.test(r) ? r : /^[\w-]+$/.test(r) ? '/_blob/' + r : ''; };
+const foto = r => { r = String(r ?? ''); return /^img\/[\w.-]+$/.test(r) || /^\/api\/foto\?id=[\w-]+$/.test(r) || /^https:\/\//.test(r) || /^data:image\//.test(r) ? r : /^[\w-]+$/.test(r) ? '/_blob/' + r : ''; };
 const resumo = v => [v.ano, v.km ? num(v.km) + ' km' : '', v.cambio, v.combustivel].filter(Boolean).join(', ') || v.cor || '';
 const ST = {venda:'À venda', reservado:'Reservado', vendido:'Vendido'};
 const parado = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -351,28 +350,49 @@ const lojaClaude = {
   async sobe(blob){ const a = await this.assets; if (!a) throw Error('Esta conta não pode enviar fotos.'); return (await a.upload(blob)).id; },
   async limpa(fs){ const a = await this.assets; for (const f of fs || []) if (/^[\w-]+$/.test(f)) await a?.delete(f).catch(() => {}); }
 };
-const lojaSupa = {
+const lojaFire = {
+  raiz: `projects/${FIREBASE.projeto}/databases/(default)/documents`, vazio:false,
+  // chamada ao banco; com "publico" não envia o login
   async pede(cam, o = {}, publico){
     let s = publico ? null : sessao.get();
-    if (s && s.fim < Date.now() + 60000){ s = await this.token('refresh_token', {refresh_token:s.r}).catch(() => null); if (!s){ this.sair(); throw Error('Sua sessão acabou. Entre de novo.'); } }
-    const r = await fetch(SUPABASE.url + cam, {...o, headers:{apikey:SUPABASE.key, Authorization:'Bearer ' + (s?.a || SUPABASE.key), ...o.headers}});
-    if (!r.ok) throw Error('O servidor recusou (' + r.status + ').');
-    const t = await r.text(); return t ? JSON.parse(t) : null;
+    if (!publico && !s) throw Error('Entre de novo para continuar.');
+    if (s && s.fim < Date.now() + 60000){ s = await this.renova(s); if (!s){ this.sair(); toast('Sua sessão acabou. Entre de novo.'); throw Error('sessao'); } }
+    const r = await fetch(`https://firestore.googleapis.com/v1/${this.raiz}${cam}${cam.includes('?') ? '&' : '?'}key=${FIREBASE.chave}`, {...o, headers:{...(s && {Authorization:'Bearer ' + s.a}), ...(o.body && {'Content-Type':'application/json'})}});
+    if (!r.ok){ const e = Error('O servidor recusou (' + r.status + ').'); e.status = r.status; throw e; }
+    return r.json();
   },
-  async token(tipo, corpo){
-    const r = await fetch(`${SUPABASE.url}/auth/v1/token?grant_type=${tipo}`, {method:'POST', headers:{apikey:SUPABASE.key, 'Content-Type':'application/json'}, body:JSON.stringify(corpo)});
-    if (!r.ok) throw Error('E-mail ou senha não conferem.');
-    const j = await r.json(), s = {a:j.access_token, r:j.refresh_token, fim:Date.now() + j.expires_in*1000}; sessao.set(s); return s;
+  async conta(metodo, corpo){
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:${metodo}?key=${FIREBASE.chave}`, {method:'POST', headers:{'Content-Type':'application/json', 'X-Firebase-Locale':'pt-BR'}, body:JSON.stringify(corpo)});
+    const j = await r.json(); if (!r.ok) throw Error(/TOO_MANY/.test(j.error?.message) ? 'Muitas tentativas. Espere alguns minutos.' : 'E-mail ou senha não conferem.'); return j;
   },
-  async inicia(muda, falha){ this.muda = muda; dono = !!sessao.get(); pintaDono(); try { await this.le(); } catch { muda(BASE, true); falha(); } },
-  async le(){ this.muda((await this.pede('/rest/v1/veiculos?select=id,dados', {}, true)).map(l => ({...l.dados, id:l.id}))); },
-  async salva(v){ const {id, ...dados} = v; await this.pede('/rest/v1/veiculos', {method:'POST', headers:{'Content-Type':'application/json', Prefer:'resolution=merge-duplicates'}, body:JSON.stringify({id, dados})}); await this.le(); },
-  async apaga(v){ await this.pede('/rest/v1/veiculos?id=eq.' + encodeURIComponent(v.id), {method:'DELETE'}); this.limpa(v.fotos); await this.le(); },
-  async sobe(blob){ const n = novoId() + '.jpg'; await this.pede('/storage/v1/object/fotos/' + n, {method:'POST', headers:{'Content-Type':blob.type}, body:blob}); return `${SUPABASE.url}/storage/v1/object/public/fotos/${n}`; },
-  async limpa(fs){ const b = SUPABASE.url + '/storage/v1/object/public/fotos/'; for (const f of fs || []) if (f.startsWith(b)) await this.pede('/storage/v1/object/fotos/' + f.slice(b.length), {method:'DELETE'}).catch(() => {}); },
-  sair(){ sessao.set(null); dono = false; pintaDono(); }
+  async entra(email, senha){
+    const j = await this.conta('signInWithPassword', {email, password:senha, returnSecureToken:true}); sessao.set({a:j.idToken, r:j.refreshToken, u:j.localId, fim:Date.now() + j.expiresIn*1000});
+    try { await this.pede('/donos/' + j.localId); } catch (x){ sessao.set(null); throw Error(x.status === 404 || x.status === 403 ? 'Esta conta não tem permissão de dono.' : 'Não deu para entrar. Tente de novo.'); }
+  },
+  esqueci(email){ return this.conta('sendOobCode', {requestType:'PASSWORD_RESET', email}); },
+  async renova(s){
+    const r = await fetch('https://securetoken.googleapis.com/v1/token?key=' + FIREBASE.chave, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams({grant_type:'refresh_token', refresh_token:s.r})});
+    if (r.status >= 500) throw Error('servidor'); if (!r.ok) return null; const j = await r.json(), n = {a:j.id_token, r:j.refresh_token, u:j.user_id, fim:Date.now() + j.expires_in*1000}; sessao.set(n); return n;
+  },
+  async inicia(muda, falha){ this.muda = muda; dono = !!sessao.get(); pintaDono(); try { await this.le(); } catch { if (!lista) muda(BASE, true); falha(); } },
+  async le(){
+    const vs = []; let pag = '', marca = false;
+    do { const j = await this.pede('/veiculos?pageSize=300' + (pag && '&pageToken=' + encodeURIComponent(pag)), {}, true); for (const d of j.documents || []){ const id = d.name.split('/').pop(); if (id === '_inicio') marca = true; else vs.push({...JSON.parse(d.fields.dados.stringValue), id}); } pag = j.nextPageToken || ''; } while (pag);
+    this.vazio = !marca && !vs.length; this.muda(this.vazio ? BASE : vs);
+  },
+  grava(v){ const {id, ...d} = v; return {update:{name:`${this.raiz}/veiculos/${id}`, fields:{dados:{stringValue:JSON.stringify(d)}}}}; },
+  // na primeira gravação, leva junto os veículos iniciais do site
+  async envia(ops){ const ini = this.vazio ? [...BASE.map(v => this.grava(v)), this.grava({id:'_inicio'})] : []; await this.pede(':commit', {method:'POST', body:JSON.stringify({writes:[...ini, ...ops]})}); await this.le(); },
+  async salva(v){ await this.envia([this.grava(v)]); },
+  async apaga(v){ await this.envia([{delete:`${this.raiz}/veiculos/${v.id}`}]); this.limpa(v.fotos); },
+  async sobe(blob){
+    const id = novoId(), b64 = await new Promise((ok,no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+    await this.pede(':commit', {method:'POST', body:JSON.stringify({writes:[{update:{name:`${this.raiz}/fotos/${id}`, fields:{b:{bytesValue:b64}}}, currentDocument:{exists:false}}]})}); return '/api/foto?id=' + id;
+  },
+  async limpa(fs){ for (const f of fs || []) if (/^\/api\/foto\?id=/.test(f)) await this.pede('/fotos/' + f.split('=')[1], {method:'DELETE'}).catch(() => {}); },
+  sair(){ sessao.set(null); dono = false; ed = null; pintaDono(); }
 };
-const loja = SUPABASE.url ? lojaSupa : lojaClaude;
+const loja = window.claude?.use ? lojaClaude : lojaFire;
 const novoId = () => 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 
 /* ============ VITRINE ============ */
@@ -414,12 +434,12 @@ $('#marcas').innerHTML = ['Chevrolet','Volkswagen','Fiat','Ford','Renault','Toyo
 let tt; const toast = s => { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 4500); };
 const confirma = (h, txt, sim) => new Promise(ok => { const d = $('#conf'); d.querySelector('h3').textContent = h; d.querySelector('p').textContent = txt; d.querySelector('[value=s]').textContent = sim; let r = false; d.onclick = e => { const b = e.target.closest('button'); if (b){ r = b.value === 's'; d.close(); } }; d.onclose = () => ok(r); d.showModal(); });
 function pintaDono(){
-  const g = $('#d-porta'); g.hidden = dono; $('#d-lista').hidden = !dono || !!ed; $('#d-form').hidden = !dono || !ed; $('#sair').hidden = !(dono && loja === lojaSupa);
-  if (!dono && loja === lojaSupa && !$('#login')){
-    g.innerHTML = '<h2>Entrar</h2><p>Só o Ricardo publica e edita os veículos.</p><form id="login"><label class="cp">E-mail<input id="l-mail" type="email" autocomplete="username"></label><label class="cp">Senha<input id="l-senha" type="password" autocomplete="current-password"></label><p class="erro" role="alert"></p><button class="btn">Entrar</button></form>';
-    $('#login').onsubmit = async e => { e.preventDefault(); const er = $('#login .erro'); er.textContent = ''; try { await loja.token('password', {email:$('#l-mail').value.trim(), password:$('#l-senha').value}); dono = true; g.innerHTML = ''; pintaDono(); } catch (x){ er.textContent = x.message; } };
-  } else if (!dono && !window.claude?.use) g.innerHTML = '<h2>Área do dono</h2><p>O acesso por e-mail e senha ainda está sendo configurado.</p>';
-  else if (!dono && loja !== lojaSupa) g.innerHTML = '<h2>Área do dono</h2><p>Esta área abre só para quem tem permissão de edição do site.</p><p>Entre no Claude com a conta do Ricardo. Se a conta ainda não tem acesso, quem criou o site precisa convidar esse e-mail como Editor em Compartilhar.</p>';
+  const g = $('#d-porta'); g.hidden = dono; $('#d-lista').hidden = !dono || !!ed; $('#d-form').hidden = !dono || !ed; $('#sair').hidden = !(dono && loja === lojaFire);
+  if (!dono && loja === lojaFire && !$('#login')){
+    g.innerHTML = '<h2>Entrar</h2><p>Só o Ricardo publica e edita os veículos.</p><form id="login"><label class="cp">E-mail<input id="l-mail" type="email" autocomplete="username"></label><label class="cp">Senha<input id="l-senha" type="password" autocomplete="current-password"></label><p class="erro" role="alert"></p><button class="btn">Entrar</button> <button type="button" class="mb" id="l-esq">Esqueci a senha</button></form>';
+    $('#login').onsubmit = async e => { e.preventDefault(); const er = $('#login .erro'); er.textContent = ''; try { await loja.entra($('#l-mail').value.trim(), $('#l-senha').value); dono = true; g.innerHTML = ''; pintaDono(); } catch (x){ er.textContent = x.message; } };
+    $('#l-esq').onclick = async () => { const m = $('#l-mail').value.trim(), er = $('#login .erro'); if (!m){ er.textContent = 'Escreva seu e-mail primeiro.'; $('#l-mail').focus(); return; } er.textContent = ''; try { await loja.esqueci(m); toast('Se este e-mail tiver acesso, chega um link para criar a senha. Veja também o spam.'); } catch { er.textContent = 'Não deu para enviar. Confira o e-mail e tente de novo.'; } };
+  } else if (!dono && loja !== lojaFire) g.innerHTML = '<h2>Área do dono</h2><p>Esta área abre só para quem tem permissão de edição do site.</p><p>Entre no Claude com a conta do Ricardo. Se a conta ainda não tem acesso, quem criou o site precisa convidar esse e-mail como Editor em Compartilhar.</p>';
   if (!dono || !lista) return;
   const c = s => lista.filter(v => !s || v.status === s).length;
   $('#nums').innerHTML = [['','Todos'],['venda','À venda'],['reservado','Reservados'],['vendido','Vendidos']].map(([k,r]) => `<button data-f="${k}" aria-pressed="${filtro === k}"><b>${c(k)}</b>${r}</button>`).join('');
@@ -455,8 +475,10 @@ function pintaFotos(){
 }
 $('#fotos').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const i = +b.closest('.fo').dataset.i, m = +b.dataset.m, f = ed.fotos; if (!m) f.splice(i,1); else [f[i], f[i+m]] = [f[i+m], f[i]]; pintaFotos(); guarda(); };
 async function reduz(arq){
-  const bm = await createImageBitmap(arq), k = Math.min(1, 1600/Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width*k); c.height = Math.round(bm.height*k); c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-  return new Promise((ok,no) => c.toBlob(b => b ? ok(b) : no(Error('foto')), 'image/jpeg', .84));
+  const bm = await createImageBitmap(arq); let b;
+  for (const [lado, q] of [[1500,.82],[1300,.75],[1000,.7]]){ const k = Math.min(1, lado/Math.max(bm.width, bm.height)), c = document.createElement('canvas'); c.width = Math.round(bm.width*k); c.height = Math.round(bm.height*k); c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', q)); if (!b) throw Error('foto'); if (b.size < 900000) return b; }
+  return b;
 }
 async function envia(arqs){
   const meu = ed; arqs = [...arqs].filter(a => a.type.startsWith('image/')).slice(0, 20 - ed.fotos.length); enviando += arqs.length; pintaFotos(); let ruins = 0;
