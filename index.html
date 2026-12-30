@@ -68,6 +68,51 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .hero:not(.indo) .pular{display:none}
 .nav{transition:background .3s,opacity .6s}
 @media(min-width:900px){.hero .txt p{font-size:19px}}
+/* destaques do dono */
+.hero.temd .txt{bottom:calc(clamp(24px,5svh,56px) + 26px)}
+.nav.comd .logo{opacity:1}
+.dest{position:absolute;inset:0;overflow:hidden;background:#150c10;opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s;touch-action:pan-y}
+.dest.on{opacity:1;visibility:visible;transition:opacity .55s}
+.dest .fundo{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(34px) brightness(.42) saturate(1.15)}
+.dest::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#150c10b0,#150c1000 22%,#150c1000 45%,#150c10e8 88%)}
+.palco{position:relative;z-index:1;height:100%;max-width:1240px;margin-inline:auto;padding:76px var(--g) 62px;display:flex;flex-direction:column;justify-content:center;--mh:43svh}
+.quadro{position:relative;align-self:center;width:min(100%,calc(var(--mh)*var(--r,1.3)));aspect-ratio:var(--r,1.3);overflow:hidden;border-radius:4px;box-shadow:0 26px 70px #000a}
+.quadro img{width:100%;height:100%;object-fit:cover}
+.quadro::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 44%,#ffffff8c 50%,#fff0 56%);transform:translateX(-70%)}
+.dito{position:relative;margin-top:-26px}
+.faixa{display:inline-block;padding:10px 26px 11px 22px;background:var(--red);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);font-size:clamp(27px,8vw,60px);line-height:1.02;white-space:nowrap;max-width:none}
+.faixa.longa{font-size:clamp(20px,6.1vw,50px)}
+.dito h3{margin-top:14px;font-size:clamp(20px,5.4vw,32px)}
+.dito .val{margin-top:6px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:clamp(23px,6.4vw,42px);line-height:1.1}
+.dito .sub{margin-top:8px;color:#f3e6e2}
+.dito .bts{justify-content:flex-start;margin-top:16px}
+.barras{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:8px;display:flex;gap:6px;align-items:center;max-width:460px;margin-inline:auto}
+.barras button{flex:1;height:44px;padding:0;border:0;background:none;position:relative}
+.barras .b::before,.barras i{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#ffffff4d}
+.barras i{background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.barras .pz{flex:0 0 44px;color:#fff}.barras .pz svg{width:16px;height:16px;fill:currentColor;display:block;margin:auto}
+.hero.indo .barras{visibility:hidden}
+@media(min-width:900px){.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;align-items:center;--mh:68svh}.quadro{grid-column:2;grid-row:1;justify-self:end}.dito{grid-column:1/-1;grid-row:1;margin:0;width:max-content;max-width:62%;z-index:2}.dito h3,.dito .val,.dito .sub{max-width:17ch}.dito .sub{max-width:30ch;font-size:19px}}
+@media(max-height:680px) and (max-width:899px){.palco{--mh:36svh}.dito .sub{display:none}}
+/* efeitos por categoria */
+.dest.on .quadro img{animation:perto 9s linear both}
+.dest.on .quadro::after{animation:brilha 1.5s 1.15s cubic-bezier(.4,0,.3,1) both}
+.dest.on .dito>*{animation:entra .6s calc(.75s + var(--i)*.09s) cubic-bezier(.2,.8,.2,1) both}
+.dest.on[data-e=queda] .quadro{animation:cai .85s .15s both}
+.dest.on[data-e=queda] .faixa{animation:carimba .5s .85s cubic-bezier(.3,0,.2,1) both}
+.dest.on[data-e=corre] .quadro{animation:chega .9s .1s cubic-bezier(.12,.8,.2,1) both}
+.dest.on[data-e=corre] .faixa{animation:desliza .7s .55s cubic-bezier(.12,.8,.2,1) both}
+.dest.on[data-e=farol] .quadro{animation:acende 1.5s .1s both}
+.dest.on[data-e=farol] .faixa{animation:abre .7s .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes perto{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes brilha{to{transform:translateX(70%)}}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}}
+@keyframes cai{0%{opacity:0;transform:translateY(-70%) rotate(-3deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}55%{opacity:1;transform:none;animation-timing-function:ease-out}74%{transform:translateY(-3.5%) rotate(.5deg);animation-timing-function:ease-in}100%{transform:none}}
+@keyframes carimba{0%{opacity:0;transform:scale(2.1) rotate(-7deg)}70%{opacity:1;transform:scale(.96) rotate(0)}100%{transform:none}}
+@keyframes chega{from{opacity:0;transform:translateX(75%) skewX(-14deg)}}
+@keyframes desliza{from{opacity:0;transform:translateX(-60%) skewX(16deg)}}
+@keyframes acende{0%{opacity:0;filter:brightness(0)}22%{opacity:1;filter:brightness(.2)}30%{filter:brightness(1.5)}38%{filter:brightness(.3)}52%{filter:brightness(1.7)}100%{filter:brightness(1)}}
+@keyframes abre{from{clip-path:polygon(50% 0,50% 0,50% 100%,50% 100%)}to{clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}}
 </style>
 <nav class="nav" id="nav"><div class="wrap">
  <a href="#topo" class="logo" aria-label="Ricardo Garage, início"><img src="img/logo.svg" alt="Ricardo Garage"></a><span class="sp"></span>
@@ -77,6 +122,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <header class="hero" id="topo"><canvas id="estrada" role="img" aria-label="O carro do logo da Ricardo Garage percorre uma estrada e monta a marca"></canvas>
  <div class="txt"><h1>Seu próximo carro ou moto passa por aqui</h1><p>Negócio de particular pra particular, em Clevelândia, Paraná.</p>
   <div class="bts"><a class="btn" href="#estoque">Ver o estoque</a><a class="btn o" data-wa="Oi Ricardo, vim pelo site da Ricardo Garage."><svg><use href="#wa"/></svg>WhatsApp</a></div></div>
+ <section class="dest" id="dest" aria-label="Destaque" inert></section>
+ <div class="barras" id="barras" hidden></div>
  <button class="pular" id="pular">Pular abertura</button>
 </header>
 
@@ -175,6 +222,15 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
 .lin .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.lin .ac>*{flex:1 1 auto}
 .mb{min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:6px;background:#fff;font-weight:650;font-size:15px}.mb:hover{border-color:var(--ink)}.mb.p{color:#b00808}
 @media(min-width:900px){.lin{grid-template-columns:84px minmax(0,1fr) auto}.lin .ac{grid-column:auto}}
+.dq{margin-bottom:34px}.dq h3{font-size:22px}.dq>p{color:var(--mute);margin:6px 0 14px;max-width:62ch}
+.vagas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.vaga{display:flex;gap:14px;align-items:center;min-height:118px;padding:12px;background:#fff;border-radius:6px}.vaga .mi{flex:none;width:112px;height:94px;border-radius:4px;overflow:hidden;background:#ece6e3}.vaga .mi img{width:100%;height:100%;object-fit:cover}
+.vaga b{display:block;font-weight:800;font-stretch:115%}.vaga p{font-size:15px;color:var(--mute)}.vaga .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button.vaga{justify-content:center;width:100%;border:2px dashed #a8938c;background:none;font-weight:700}button.vaga:hover{border-color:var(--red);color:var(--red)}
+#dlg{width:min(94vw,560px);max-height:92dvh;border-radius:6px;padding:24px;overflow:auto}#dlg h3{font-size:24px;margin-bottom:16px}#dlg .bts{display:flex;gap:10px;margin-top:18px}#dlg .bts .btn{flex:1}
+#dlg .fd{position:relative;display:grid;place-items:center;text-align:center;min-height:170px;margin-bottom:18px;border:2px dashed #a8938c;border-radius:4px;background:#f5f0ee;overflow:hidden;font-weight:650}#dlg .fd img{max-height:260px;width:100%;object-fit:contain}#dlg .fd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}#dlg .fd:hover{border-color:var(--red)}
+#dlg .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:0 0 18px;padding:0}#dlg .cats legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}#dlg .seg label,#dlg .cats label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:4px 10px;border:2px solid var(--line);border-radius:6px;font-weight:650;line-height:1.2}#dlg .cats input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#dlg .cats label:has(:checked){background:var(--red);border-color:var(--red);color:#fff}#dlg .cats label:has(:focus-visible){outline:3px solid #ffb800;outline-offset:2px}
+#dlg .dica{font-size:15px;color:var(--mute);margin:-8px 0 14px}
 .aviso{background:#fff;border-radius:6px;padding:26px;max-width:620px;margin-top:36px}.aviso h2{margin-bottom:12px}.aviso p+p,.aviso form{margin-top:14px}
 #fv{display:grid;gap:26px;align-items:start}#fv>div{background:#fff;border-radius:6px;padding:22px}
 #fv h3{font-size:21px;margin-bottom:18px}
@@ -196,6 +252,7 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
   <div id="d-porta" class="aviso"></div>
   <div id="d-lista" hidden>
    <div class="topo"><h2>Seus veículos</h2><button class="btn" id="novo">Anunciar veículo</button></div>
+   <div class="dq"><h3>Destaques da abertura</h3><p>Aparecem na primeira tela do site, logo depois do logo. Até 2 ao mesmo tempo, 7 segundos cada.</p><div class="vagas" id="vagas"></div></div>
    <div class="nums" id="nums"></div><div id="linhas"></div>
   </div>
   <div id="d-form" hidden>
@@ -221,6 +278,13 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
   </div>
  </div>
 </section>
+<dialog id="dlg" aria-labelledby="dq-t"><h3 id="dq-t">Destaque</h3><form id="fd" novalidate>
+ <div class="fd" id="dq-foto"></div>
+ <fieldset class="cats" id="dq-cats"><legend>Categoria</legend></fieldset><p class="dica" id="dq-dica" hidden></p>
+ <label class="cp">Ligar a um veículo do estoque (opcional)<select id="dq-vei"></select></label>
+ <p class="dica">Ligado a um veículo, o banner mostra nome e preço, abre a ficha dele e sai sozinho quando for vendido.</p>
+ <p class="erro" id="dq-erro" role="alert" hidden></p>
+ <div class="bts"><button class="btn o" type="button" id="dq-canc">Cancelar</button><button class="btn" id="dq-ok">Colocar no ar</button></div></form></dialog>
 <dialog id="conf"><h3></h3><p></p><div class="bts"><button class="btn o" value="n">Cancelar</button><button class="btn" value="s"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -349,7 +413,7 @@ addEventListener('scroll', rola, {passive:true}); rola();
 /* ============ DADOS ============ */
 // Cópia de segurança: aparece só para quem abre sem acesso ao banco de dados.
 const BASE = /*BASE*/[{"id": "corsa-sedan", "tipo": "carro", "marca": "Chevrolet", "modelo": "Corsa Sedan", "ano": "", "cor": "Prata", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/corsa.jpg"], "status": "venda", "destino": "", "criado": 1766000000000}, {"id": "gol-g4", "tipo": "carro", "marca": "Volkswagen", "modelo": "Gol 2 portas", "ano": "", "cor": "Branco", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/gol4.jpg"], "status": "venda", "destino": "", "criado": 1765913600000}, {"id": "gol-g5", "tipo": "carro", "marca": "Volkswagen", "modelo": "Gol 4 portas", "ano": "", "cor": "Branco", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/gol5.jpg"], "status": "venda", "destino": "", "criado": 1765827200000}, {"id": "parati", "tipo": "carro", "marca": "Volkswagen", "modelo": "Parati", "ano": "", "cor": "Branca", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/parati.jpg"], "status": "venda", "destino": "", "criado": 1765740800000}, {"id": "v-corsa", "tipo": "carro", "marca": "Chevrolet", "modelo": "Corsa", "ano": "", "cor": "Vermelho", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/v0.jpg"], "status": "vendido", "destino": "Pato Branco, PR", "criado": 1765654400000}, {"id": "v-celta-preto", "tipo": "carro", "marca": "Chevrolet", "modelo": "Celta", "ano": "2012", "cor": "Preto", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/celta.jpg"], "status": "vendido", "destino": "Xanxerê, SC", "criado": 1765568000000}, {"id": "v-celta-prata", "tipo": "carro", "marca": "Chevrolet", "modelo": "Celta", "ano": "2012", "cor": "Prata", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/v2.jpg"], "status": "vendido", "destino": "", "criado": 1765481600000}, {"id": "v-golf", "tipo": "carro", "marca": "Volkswagen", "modelo": "Golf Flash", "ano": "", "cor": "Preto", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/v3.jpg"], "status": "vendido", "destino": "", "criado": 1765395200000}, {"id": "v-celta-04", "tipo": "carro", "marca": "Chevrolet", "modelo": "Celta", "ano": "2004", "cor": "Prata", "km": 0, "preco": 0, "cambio": "", "combustivel": "", "descricao": "", "opcionais": [], "fotos": ["img/v4.jpg"], "status": "vendido", "destino": "", "criado": 1765308800000}]/*FIM*/;
-let lista = null, dono = false;
+let lista = null, dono = false, destaques = [];
 const sessao = {get(){ try { return JSON.parse(localStorage.rg_sessao || 'null'); } catch { return null; } }, set(v){ try { v ? localStorage.rg_sessao = JSON.stringify(v) : localStorage.removeItem('rg_sessao'); } catch {} }};
 
 const lojaClaude = {
@@ -359,9 +423,10 @@ const lojaClaude = {
     usa('user').then(async u => { this.edita = (await u?.canEdit?.()) ?? false; dono = this.edita; pintaDono(); });
     this.assets = usa('assets'); this.db = await usa('db');
     if (!this.db){ clearTimeout(t); muda(BASE, true); return; }
-    this.db.collection('veiculos').onSnapshot(s => { if (!s.docs.length && s.metadata?.fromCache) return; clearTimeout(t); muda(s.docs.map(d => ({...d.data(), id:d.id}))); }, () => { clearTimeout(t); if (!lista) muda(BASE, true); falha(); });
+    this.db.collection('veiculos').onSnapshot(s => { if (!s.docs.length && s.metadata?.fromCache) return; clearTimeout(t); destaques = s.docs.find(d => d.id === '_destaques')?.data().itens || []; muda(s.docs.filter(d => d.id[0] !== '_').map(d => ({...d.data(), id:d.id}))); }, () => { clearTimeout(t); if (!lista) muda(BASE, true); falha(); });
   },
   async salva(v){ const {id, ...d} = v; await this.db.doc('veiculos/' + id).set(d); },
+  async destaca(itens){ await this.db.doc('veiculos/_destaques').set({itens}); },
   async apaga(v){ await this.db.doc('veiculos/' + v.id).delete(); this.limpa(v.fotos); },
   async sobe(blob){ const a = await this.assets; if (!a) throw Error('Esta conta não pode enviar fotos.'); return (await a.upload(blob)).id; },
   async limpa(fs){ const a = await this.assets; for (const f of fs || []) if (/^[\w-]+$/.test(f)) await a?.delete(f).catch(() => {}); }
@@ -392,14 +457,15 @@ const lojaFire = {
   },
   async inicia(muda, falha){ this.muda = muda; dono = !!sessao.get(); pintaDono(); try { await this.le(); } catch { if (!lista) muda(BASE, true); falha(); } },
   async le(){
-    const vs = []; let pag = '', marca = false;
-    do { const j = await this.pede('/veiculos?pageSize=300' + (pag && '&pageToken=' + encodeURIComponent(pag)), {}, true); for (const d of j.documents || []){ const id = d.name.split('/').pop(); if (id === '_inicio') marca = true; else vs.push({...JSON.parse(d.fields.dados.stringValue), id}); } pag = j.nextPageToken || ''; } while (pag);
-    this.vazio = !marca && !vs.length; this.muda(this.vazio ? BASE : vs);
+    const vs = []; let pag = '', marca = false, dq = [];
+    do { const j = await this.pede('/veiculos?pageSize=300' + (pag && '&pageToken=' + encodeURIComponent(pag)), {}, true); for (const d of j.documents || []){ const id = d.name.split('/').pop(); if (id === '_inicio') marca = true; else if (id === '_destaques') dq = JSON.parse(d.fields.dados.stringValue).itens || []; else vs.push({...JSON.parse(d.fields.dados.stringValue), id}); } pag = j.nextPageToken || ''; } while (pag);
+    this.vazio = !marca && !vs.length; destaques = dq; this.muda(this.vazio ? BASE : vs);
   },
   grava(v){ const {id, ...d} = v; return {update:{name:`${this.raiz}/veiculos/${id}`, fields:{dados:{stringValue:JSON.stringify(d)}}}}; },
   // na primeira gravação, leva junto os veículos iniciais do site
   async envia(ops){ const ini = this.vazio ? [...BASE.map(v => this.grava(v)), this.grava({id:'_inicio'})] : []; await this.pede(':commit', {method:'POST', body:JSON.stringify({writes:[...ini, ...ops]})}); await this.le(); },
   async salva(v){ await this.envia([this.grava(v)]); },
+  async destaca(itens){ await this.envia([this.grava({id:'_destaques', itens})]); },
   async apaga(v){ await this.envia([{delete:`${this.raiz}/veiculos/${v.id}`}]); this.limpa(v.fotos); },
   async sobe(blob){
     const id = novoId(), b64 = await new Promise((ok,no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
@@ -458,7 +524,77 @@ const contato = () => { const v = $('#q-v').checked; $('#c-rot').textContent = v
   const n = $('#c-nome').value.trim(), q = $('#c-vei').value.trim(); $('#c-ir').href = wa(`Oi Ricardo${n ? ', aqui é ' + n : ''}. ${v ? 'Quero vender' : 'Estou procurando'}${q ? ': ' + q : v ? ' meu veículo' : ' um veículo'}.`); };
 $('#fc').addEventListener('input', contato); $('#fc').onsubmit = e => { e.preventDefault(); $('#c-ir').click(); }; contato();
 
+/* ============ DESTAQUES NA ABERTURA ============ */
+// categoria: [título, frase, efeito de entrada]
+const CATS = {fipe:['Abaixo da FIPE','Preço menor que o da tabela.','queda'], unica:['Oportunidade única','Quando sair, não tem outro igual.','farol'], repasse:['Repasse','Preço de repasse. Pergunte as condições.','corre'], baixou:['Baixou o preço','Mesmo veículo, valor novo.','queda'], chegou:['Acabou de chegar','Novidade no pátio.','corre'], km:['Pouco rodado','Quilometragem baixa pra idade.','farol']};
+const TEMPO = {logo:5000, banner:7000}, dest = $('#dest'), barras = $('#barras');
+const veiDe = d => d.vei && lista?.find(v => v.id === d.vei), fotoDe = d => d.foto || veiDe(d)?.fotos?.[0] || '';
+// some sozinho se o veículo ligado foi vendido ou excluído
+const noAr = d => CATS[d.cat] && foto(fotoDe(d)) && (!d.vei || (veiDe(d) && veiDe(d).status !== 'vendido'));
+let fila = [], vez = 0, conta = 0, pausado = parado, relogio = null, chave = '', pedido = 0;
+function mostra(i){
+  vez = i; conta = 0; const meu = ++pedido, d = fila[i-1];
+  const liga = on => { dest.classList.toggle('on', on); dest.inert = !on; hero.querySelector('.txt').inert = on; $('#nav').classList.toggle('comd', on); };
+  if (!d) return liga(false);
+  const im = new Image(); im.onload = () => { if (meu !== pedido) return; conta = 0;
+    const v = veiDe(d), [tit, sub, ef] = CATS[d.cat], u = esc(im.src), linhas = [`<h2 class="faixa${tit.length > 14 ? ' longa' : ''}">${tit}</h2>`];
+    if (v) linhas.push(`<h3>${esc(nome(v))}${v.ano ? ' ' + esc(v.ano) : ''}</h3>`); if (v?.preco) linhas.push(`<p class="val">${esc(preco(v))}</p>`);
+    linhas.push(`<p class="sub">${sub}</p>`, `<div class="bts">${v ? `<a class="btn w" href="#carro-${esc(v.id)}">${v.tipo === 'moto' ? 'Ver esta moto' : 'Ver este carro'}</a>` : ''}<a class="btn ${v ? 'o' : 'w'}" href="${esc(wa(v ? `Oi Ricardo, vi o destaque "${tit}" no site: ${nome(v)}${v.ano ? ' ' + v.ano : ''}. Ainda está disponível?` : `Oi Ricardo, vi o destaque "${tit}" no site. Pode me passar mais detalhes?`))}"><svg><use href="#wa"/></svg>${v ? 'WhatsApp' : 'Quero saber mais'}</a></div>`);
+    dest.classList.remove('on'); dest.dataset.e = ef;
+    dest.innerHTML = `<img class="fundo" src="${u}" alt=""><div class="palco" style="--r:${Math.min(2.2, Math.max(.6, im.naturalWidth/im.naturalHeight)).toFixed(3)}"><div class="quadro"><img src="${u}" alt="${esc(v ? nome(v) : tit)}"></div><div class="dito">${linhas.map((l,k) => l.replace(/^<(\w+)/, `<$1 style="--i:${k}"`)).join('')}</div></div>`;
+    void dest.offsetWidth; liga(true); };
+  im.onerror = () => { if (meu === pedido) mostra((i+1) % (fila.length+1)); };
+  im.src = foto(fotoDe(d));
+}
+function pintaBarras(){ $$('#barras .b').forEach((b,k) => { b.firstChild.style.transform = `scaleX(${k < vez ? 1 : k > vez ? 0 : parado ? 1 : Math.min(1, conta/(vez ? TEMPO.banner : TEMPO.logo))})`; b.setAttribute('aria-current', k === vez); }); }
+const pz = () => { const b = $('#barras .pz'); if (b){ b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${pausado ? 'M3 1l11 7-11 7z' : 'M3 1h4v14H3zM9 1h4v14H9z'}"/></svg>`; b.setAttribute('aria-label', pausado ? 'Continuar destaques' : 'Pausar destaques'); } };
+function montaDestaques(){
+  const nova = destaques.filter(noAr).slice(0,2), k = JSON.stringify(nova.map(d => [d, veiDe(d)])); if (k === chave) return; chave = k; fila = nova;
+  clearInterval(relogio); mostra(0); barras.hidden = !fila.length; const tinha = hero.classList.contains('temd'); hero.classList.toggle('temd', !!fila.length); if (tinha !== !!fila.length && hero.clientHeight) mede();
+  if (!fila.length) return;
+  barras.innerHTML = [0,...fila].map((d,i) => `<button class="b" data-i="${i}" aria-label="${i ? 'Destaque ' + i + ': ' + CATS[d.cat][0] : 'Abertura'}"><i></i></button>`).join('') + (parado ? '' : '<button class="pz"></button>'); pz(); pintaBarras();
+  relogio = setInterval(() => {
+    if (tempo < FIM || pausado || document.hidden || ficha.open || $('#site').hidden || scrollY > innerHeight*.45 || dest.matches(':hover') && matchMedia('(hover:hover)').matches || dest.matches(':focus-within')) return;
+    // na primeira volta o banner entra logo depois do logo
+    conta += 100; if (conta >= (vez ? TEMPO.banner : TEMPO.logo)) mostra((vez+1) % (fila.length+1)); pintaBarras(); }, 100);
+  conta = TEMPO.logo - 1500;
+}
+barras.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pz')){ pausado = !pausado; return pz(); } mostra(+b.dataset.i); pintaBarras(); };
+dest.addEventListener('click', e => { if (e.target.closest('a[href^="#carro-"]')) daVitrine = true; });
+let toque = null; hero.addEventListener('touchstart', e => toque = [e.touches[0].clientX, e.touches[0].clientY], {passive:true});
+hero.addEventListener('touchend', e => { if (!toque || !fila.length || tempo < FIM) return; const x = e.changedTouches[0].clientX - toque[0], y = e.changedTouches[0].clientY - toque[1]; toque = null; if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)*1.5){ mostra((vez + (x < 0 ? 1 : fila.length)) % (fila.length+1)); pintaBarras(); } }, {passive:true});
+
 /* ============ ÁREA DO DONO ============ */
+let dq = null;
+$('#dq-cats').insertAdjacentHTML('beforeend', Object.entries(CATS).map(([k,c]) => `<label><input type="radio" name="dqc" value="${k}">${c[0]}</label>`).join(''));
+function pintaVagas(){
+  $('#vagas').innerHTML = [0,1].map(i => { const d = destaques[i]; if (!d) return `<button class="vaga" data-d="novo">Criar destaque</button>`; const v = veiDe(d);
+    return `<div class="vaga" data-i="${i}"><div class="mi">${img(fotoDe(d),'')}</div><div><b>${esc(CATS[d.cat]?.[0])}</b><p>${noAr(d) ? 'No ar' + (v ? ', ' + esc(nome(v)) : '') : 'Fora do ar: veículo vendido ou excluído'}</p><div class="ac"><button class="mb" data-d="edita">Trocar</button><button class="mb p" data-d="tira">Tirar</button></div></div></div>`; }).filter((x,i) => i === 0 || destaques.length || !x.startsWith('<button')).join('');
+}
+$('#vagas').onclick = async e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +(b.closest('[data-i]')?.dataset.i ?? destaques.length), d = destaques[i];
+  if (b.dataset.d !== 'tira') return abreDq(i);
+  if (!await confirma('Tirar este destaque?', 'Ele sai da abertura do site. O veículo continua no estoque.', 'Tirar')) return;
+  try { await loja.destaca(destaques.filter((_,k) => k !== i)); if (d.foto) loja.limpa([d.foto]); toast('Destaque retirado.'); } catch { toast('Não salvou. Confira a internet e tente de novo.'); } };
+const dqFoto = () => { const v = lista.find(x => x.id === $('#dq-vei').value), f = dq.foto || v?.fotos?.[0]; $('#dq-foto').innerHTML = (dq.subindo ? '<span>Enviando a foto…</span>' : f ? `<img src="${esc(foto(f))}" alt="Foto do destaque">` : '<span>Escolher a foto do banner</span>') + '<input type="file" id="dq-arq" accept="image/*" aria-label="Escolher a foto do banner">'; $('#dq-ok').disabled = dq.subindo; };
+const dqDica = () => { const c = $('[name=dqc]:checked')?.value, p = $('#dq-dica'); p.hidden = c !== 'fipe'; p.textContent = 'Confira o valor na tabela FIPE antes de publicar.'; };
+function abreDq(i){
+  const d = destaques[i] || {}; dq = {i, foto:d.foto || '', antes:d.foto || '', novas:[], subindo:false}; $('#dq-t').textContent = destaques[i] ? 'Trocar destaque' : 'Criar destaque'; $('#dq-erro').hidden = true;
+  $$('[name=dqc]').forEach(r => r.checked = r.value === d.cat); $('#dq-vei').innerHTML = '<option value="">Nenhum, só a foto</option>' + lista.filter(v => v.status !== 'vendido').map(v => `<option value="${esc(v.id)}">${esc(nome(v))}${v.ano ? ' ' + esc(v.ano) : ''}${v.cor ? ', ' + esc(v.cor) : ''}</option>`).join(''); $('#dq-vei').value = veiDe(d)?.status !== 'vendido' && veiDe(d) ? d.vei : '';
+  dqFoto(); dqDica(); $('#dlg').showModal(); $('#dlg').scrollTop = 0;
+}
+const dqErro = t => { $('#dq-erro').textContent = t; $('#dq-erro').hidden = !t; };
+$('#dq-vei').onchange = dqFoto; $('#dq-cats').onchange = dqDica;
+$('#dq-foto').addEventListener('change', async e => { const a = e.target.files?.[0], meu = dq; if (!a) return; dqErro(''); dq.subindo = true; dqFoto();
+  try { const r = await loja.sobe(await reduz(a)); if (dq !== meu) loja.limpa([r]); else { dq.novas.push(r); dq.foto = r; } } catch { if (dq === meu) dqErro('A foto não subiu. Tente de novo em JPG ou PNG.'); }
+  meu.subindo = false; if (dq === meu) dqFoto(); });
+$('#dq-canc').onclick = () => $('#dlg').close();
+$('#dlg').onclose = () => { if (dq) loja.limpa(dq.novas.filter(f => f !== dq.salvo)); dq = null; };
+$('#fd').onsubmit = async e => { e.preventDefault(); const cat = $('[name=dqc]:checked')?.value, vei = $('#dq-vei').value, v = lista.find(x => x.id === vei);
+  if (!dq.foto && !v?.fotos?.length) return dqErro('Escolha a foto do banner.'); if (!cat) return dqErro('Escolha a categoria.');
+  dqErro(''); $('#dq-ok').disabled = true; const itens = [...destaques]; itens[dq.i] = {foto:dq.foto, cat, vei};
+  try { await loja.destaca(itens.filter(Boolean).slice(0,2)); dq.salvo = dq.foto; if (dq.antes && dq.antes !== dq.foto) loja.limpa([dq.antes]); $('#dlg').close(); toast('Destaque no ar. Abra o site para ver.'); }
+  catch { dqErro('Não salvou. Confira a internet e tente de novo.'); $('#dq-ok').disabled = false; } };
+
 let filtro = '', ed = null, enviando = 0;
 $('#marcas').innerHTML = ['Chevrolet','Volkswagen','Fiat','Ford','Renault','Toyota','Honda','Hyundai','Peugeot','Citroën','Nissan','Jeep','Mitsubishi','Yamaha','Suzuki','Kawasaki','BMW','Triumph','Royal Enfield','Harley-Davidson'].map(m => `<option>${m}`).join('');
 let tt; const toast = s => { const t = $('#toast'); t.textContent = s; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 4500); };
@@ -471,6 +607,7 @@ function pintaDono(){
     $('#l-esq').onclick = async () => { const m = $('#l-mail').value.trim(), er = $('#login .erro'); if (!m){ er.textContent = 'Escreva seu e-mail primeiro.'; $('#l-mail').focus(); return; } er.textContent = ''; try { await loja.esqueci(m); toast('Se este e-mail tiver acesso, chega um link para criar a senha. Veja também o spam.'); } catch { er.textContent = 'Não deu para enviar. Confira o e-mail e tente de novo.'; } };
   } else if (!dono && loja !== lojaFire) g.innerHTML = '<h2>Área do dono</h2><p>Esta área abre só para quem tem permissão de edição do site.</p><p>Entre no Claude com a conta do Ricardo. Se a conta ainda não tem acesso, quem criou o site precisa convidar esse e-mail como Editor em Compartilhar.</p>';
   if (!dono || !lista) return;
+  pintaVagas();
   const c = s => lista.filter(v => !s || v.status === s).length;
   $('#nums').innerHTML = [['','Todos'],['venda','À venda'],['reservado','Reservados'],['vendido','Vendidos']].map(([k,r]) => `<button data-f="${k}" aria-pressed="${filtro === k}"><b>${c(k)}</b>${r}</button>`).join('');
   $('#linhas').innerHTML = lista.filter(v => !filtro || v.status === filtro).sort((a,b) => (b.criado||0)-(a.criado||0)).map(v => `<div class="lin" data-id="${esc(v.id)}"><div class="mi">${img(v.fotos?.[0],'','loading="lazy"')}</div><div><h3>${esc(nome(v))}</h3><p>${esc([ST[v.status], v.ano, preco(v)].filter(Boolean).join(', '))}</p></div><div class="ac"><button class="mb" data-a="edita">Editar</button>${v.status === 'vendido' ? '<button class="mb" data-a="venda">Voltar à venda</button>' : '<button class="mb" data-a="vendido">Marcar vendido</button><button class="mb" data-a="legenda">Copiar legenda</button>' + (linkDe(v) ? '<button class="mb" data-a="link">Copiar link</button>' : '')}<button class="mb p" data-a="apaga">Excluir</button></div></div>`).join('') || '<div class="aviso"><p>Nenhum veículo nesta lista. Toque em “Anunciar veículo” para publicar.</p></div>';
@@ -544,7 +681,7 @@ function volta(){ if (rascunho && lista && dono){ const r = rascunho; rascunho =
 let onde = null;
 function rota(){ const d = location.hash === '#dono'; if (d === onde) return fichaDoLink(); onde = d; $('#site').hidden = d; $('#dono').hidden = !d; if (d){ pintaDono(); scrollTo({top:0, behavior:'auto'}); } else { rola(); if (idDoLink()) $('#estoque').scrollIntoView(); else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); } fichaDoLink(); }
 addEventListener('hashchange', rota); rota();
-loja.inicia((l) => { lista = l; vitrine(); pintaDono(); volta(); if (idDoLink() && !ficha.open) fichaDoLink(); }, () => toast('Sem conexão com o estoque. Mostrando a última versão salva.'));
+loja.inicia((l) => { lista = l; vitrine(); montaDestaques(); pintaDono(); volta(); if (idDoLink() && !ficha.open) fichaDoLink(); }, () => toast('Sem conexão com o estoque. Mostrando a última versão salva.'));
 }
 </script>
 </body>

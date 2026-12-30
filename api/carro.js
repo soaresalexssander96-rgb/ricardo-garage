@@ -11,7 +11,7 @@ async function acha(id){
 }
 module.exports = async (req, res) => {
   const id = String((req.query && req.query.id) || '');
-  if (!/^[\w-]{1,60}$/.test(id) || id === '_inicio'){ res.statusCode = 302; res.setHeader('Location', '/#estoque'); return res.end(); }
+  if (!/^[\w-]{1,60}$/.test(id) || id[0] === '_'){ res.statusCode = 302; res.setHeader('Location', '/#estoque'); return res.end(); }
   const host = /^[\w.-]+$/.test(req.headers.host || '') ? req.headers.host : 'ricardogarage.vercel.app', site = 'https://' + host;
   let v = null; try { v = await acha(id); } catch {}
   const nome = v ? [v.marca, v.modelo, v.ano].filter(Boolean).join(' ') : 'Ricardo Garage';
