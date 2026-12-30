@@ -418,7 +418,8 @@ function pintaDono(){
   if (!dono && loja === lojaSupa && !$('#login')){
     g.innerHTML = '<h2>Entrar</h2><p>Só o Ricardo publica e edita os veículos.</p><form id="login"><label class="cp">E-mail<input id="l-mail" type="email" autocomplete="username"></label><label class="cp">Senha<input id="l-senha" type="password" autocomplete="current-password"></label><p class="erro" role="alert"></p><button class="btn">Entrar</button></form>';
     $('#login').onsubmit = async e => { e.preventDefault(); const er = $('#login .erro'); er.textContent = ''; try { await loja.token('password', {email:$('#l-mail').value.trim(), password:$('#l-senha').value}); dono = true; g.innerHTML = ''; pintaDono(); } catch (x){ er.textContent = x.message; } };
-  } else if (!dono && loja !== lojaSupa) g.innerHTML = '<h2>Área do dono</h2><p>Esta área abre só para quem tem permissão de edição do site.</p><p>Entre no Claude com a conta do Ricardo. Se a conta ainda não tem acesso, quem criou o site precisa convidar esse e-mail como Editor em Compartilhar.</p>';
+  } else if (!dono && !window.claude?.use) g.innerHTML = '<h2>Área do dono</h2><p>O acesso por e-mail e senha ainda está sendo configurado.</p>';
+  else if (!dono && loja !== lojaSupa) g.innerHTML = '<h2>Área do dono</h2><p>Esta área abre só para quem tem permissão de edição do site.</p><p>Entre no Claude com a conta do Ricardo. Se a conta ainda não tem acesso, quem criou o site precisa convidar esse e-mail como Editor em Compartilhar.</p>';
   if (!dono || !lista) return;
   const c = s => lista.filter(v => !s || v.status === s).length;
   $('#nums').innerHTML = [['','Todos'],['venda','À venda'],['reservado','Reservados'],['vendido','Vendidos']].map(([k,r]) => `<button data-f="${k}" aria-pressed="${filtro === k}"><b>${c(k)}</b>${r}</button>`).join('');
