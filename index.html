@@ -69,13 +69,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .nav{transition:background .3s,opacity .6s}
 @media(min-width:900px){.hero .txt p{font-size:19px}}
 /* destaques do dono */
-.hero.temd .txt{bottom:calc(clamp(24px,5svh,56px) + 26px)}
+.hero.temd .txt{bottom:calc(clamp(20px,4svh,44px) + 48px)}
 .nav.comd .logo{opacity:1}
 .dest{position:absolute;inset:0;overflow:hidden;background:#150c10;opacity:0;visibility:hidden;transition:opacity .55s,visibility 0s .55s;touch-action:pan-y}
 .dest.on{opacity:1;visibility:visible;transition:opacity .55s}
 .dest .fundo{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(34px) brightness(.42) saturate(1.15)}
 .dest::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#150c10b0,#150c1000 22%,#150c1000 45%,#150c10e8 88%)}
-.palco{position:relative;z-index:1;height:100%;max-width:1240px;margin-inline:auto;padding:76px var(--g) 62px;display:flex;flex-direction:column;justify-content:center;--mh:43svh}
+.palco{position:relative;z-index:1;height:100%;max-width:1240px;margin-inline:auto;padding:76px var(--g) 74px;display:flex;flex-direction:column;justify-content:center;--mh:43svh}
 .quadro{position:relative;align-self:center;width:min(100%,calc(var(--mh)*var(--r,1.3)));aspect-ratio:var(--r,1.3);overflow:hidden;border-radius:4px;box-shadow:0 26px 70px #000a}
 .quadro img{width:100%;height:100%;object-fit:cover}
 .quadro::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 44%,#ffffff8c 50%,#fff0 56%);transform:translateX(-70%)}
@@ -86,11 +86,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .dito .val{margin-top:6px;font-weight:800;font-stretch:125%;letter-spacing:-.02em;font-size:clamp(23px,6.4vw,42px);line-height:1.1}
 .dito .sub{margin-top:8px;color:#f3e6e2}
 .dito .bts{justify-content:flex-start;margin-top:16px}
-.barras{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:8px;display:flex;gap:6px;align-items:center;max-width:460px;margin-inline:auto}
-.barras button{flex:1;height:44px;padding:0;border:0;background:none;position:relative}
-.barras .b::before,.barras i{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#ffffff4d}
-.barras i{background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.barras .pz{flex:0 0 44px;color:#fff}.barras .pz svg{width:16px;height:16px;fill:currentColor;display:block;margin:auto}
+.barras{position:absolute;z-index:3;left:0;right:0;bottom:4px;height:66px;max-width:620px;margin-inline:auto;padding-right:52px;display:flex}
+.barras .pista{position:absolute;left:0;top:0;width:calc(100% - 52px);height:66px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.barras button{flex:1;height:66px;padding:0;border:0;background:none;position:relative}
+.barras .pz{position:absolute;right:4px;top:18px;width:48px;height:48px;color:#fff}.barras .pz svg{width:16px;height:16px;fill:currentColor;display:block;margin:auto}
 .hero.indo .barras{visibility:hidden}
 @media(min-width:900px){.palco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;align-items:center;--mh:68svh}.quadro{grid-column:2;grid-row:1;justify-self:end}.dito{grid-column:1/-1;grid-row:1;margin:0;width:max-content;max-width:62%;z-index:2}.dito h3,.dito .val,.dito .sub{max-width:17ch}.dito .sub{max-width:30ch;font-size:19px}}
 @media(max-height:680px) and (max-width:899px){.palco{--mh:36svh}.dito .sub{display:none}}
@@ -404,7 +403,7 @@ $('#pular').onclick = pula;
 function abertura(){ if (parado || location.hash.length > 1 && location.hash !== '#topo' || scrollY > 60){ tempo = FIM; mede(); return; }
   hero.classList.add('indo'); $('#nav').style.opacity = 0; mede(); anda = true; requestAnimationFrame(passo); }
 abertura();
-let lw = innerWidth, lh = hero.clientHeight; const vigia = new ResizeObserver(() => { if (!hero.clientHeight || (hero.clientWidth === lw && hero.clientHeight === lh)) return; lw = hero.clientWidth; lh = hero.clientHeight; mede(); }); vigia.observe(hero);
+let lw = innerWidth, lh = hero.clientHeight; const vigia = new ResizeObserver(() => { if (!hero.clientHeight || (hero.clientWidth === lw && hero.clientHeight === lh)) return; lw = hero.clientWidth; lh = hero.clientHeight; mede(); montaPista(); }); vigia.observe(hero);
 document.fonts?.ready.then(() => hero.clientHeight && mede());
 function rola(){ $('#nav').classList.toggle('on', scrollY > 20); $('#zap').classList.toggle('on', scrollY > hero.offsetHeight*.6 && $('#contato').getBoundingClientRect().top > innerHeight*.7);
   if (scrollY > innerHeight*.5 && tempo < FIM) pula(); }
@@ -546,18 +545,40 @@ function mostra(i){
   im.onerror = () => { if (meu === pedido) mostra((i+1) % (fila.length+1)); };
   im.src = foto(fotoDe(d));
 }
-function pintaBarras(){ $$('#barras .b').forEach((b,k) => { b.firstChild.style.transform = `scaleX(${k < vez ? 1 : k > vez ? 0 : parado ? 1 : Math.min(1, conta/(vez ? TEMPO.banner : TEMPO.logo))})`; b.setAttribute('aria-current', k === vez); }); }
+// pista: o carro do logo anda pela estrada no ritmo dos banners, e a faixa acende atrás dele
+let pos = 0, pista = null;
+const CARRO = `<g class="car"><ellipse cx="261" cy="226" rx="250" ry="20" fill="#0009"/><circle cx="78" cy="150" r="120" fill="url(#luz)"/><circle cx="440" cy="150" r="120" fill="url(#luz)"/><path d="M66 196h62v36H66zM398 196h62v36H398z" fill="#080405"/><path d="M44 150H484L480 206C478 216 470 220 458 220H70C58 220 50 216 48 206Z" fill="#241416"/><path d="M88 108C104 70 112 48 130 42C200 28 330 30 392 54C412 66 424 92 434 112C462 122 482 138 488 160L470 176H56L40 160C52 134 70 118 88 108Z" fill="#120a0c"/><path d="${PECAS.car}" fill="#ff1c1c" stroke="#ff1c1c" stroke-width="9" stroke-linejoin="round"/><circle cx="78" cy="152" r="24" fill="#fff3d6"/><circle cx="440" cy="152" r="24" fill="#fff3d6"/></g>`;
+function montaPista(){
+  const s = $('#barras .pista'); if (!s) return; const L = s.clientWidth; if (!L) return; s.setAttribute('viewBox', `0 0 ${L} 66`);
+  const ondas = Math.max(2, Math.round(L/170)), pts = []; for (let i = 0; i <= 90; i++){ const x = i/90; pts.push(`${(x*L).toFixed(1)} ${(47 + Math.sin(x*Math.PI*2*ondas)*8).toFixed(1)}`); } const d = 'M' + pts.join('L');
+  s.innerHTML = `<defs><radialGradient id="luz"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="17"/><path d="${d}" fill="none" stroke="#2a2022" stroke-width="15"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="7 8"/><path class="feito" d="${d}" fill="none" stroke="#ff1c1c" stroke-width="3" pathLength="1" stroke-dasharray="0 2"/>${fila.map((_,k) => `<circle class="pt" r="4.5" fill="#fff"/>`).join('')}${CARRO}`;
+  const linha = s.querySelector('.feito'), T = linha.getTotalLength(); pista = {L, T, linha, carro:s.querySelector('.car'), em:f => linha.getPointAtLength(Math.min(1, Math.max(0,f))*T)};
+  s.querySelectorAll('.pt').forEach((c,k) => { const p = pista.em((k+1)/(fila.length+1)); c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); });
+  desenhaPista();
+}
+function desenhaPista(){
+  if (!pista) return; const p = pista.em(pos), a = pista.em(pos-.012), b = pista.em(pos+.012), g = Math.atan2(b.y-a.y, b.x-a.x || 1)*57.3*.55;
+  // nas pontas a estrada sai de cena, então o carro entra e sai sem pular
+  pista.carro.setAttribute('transform', `translate(${(-34 + pos*(pista.L+68)*1).toFixed(1)} ${(pista.em((-34 + pos*(pista.L+68))/pista.L).y - 1).toFixed(1)}) rotate(${g.toFixed(1)}) scale(.124) translate(-261 -226)`);
+  pista.linha.setAttribute('stroke-dasharray', `${Math.max(0, Math.min(1, (-34 + pos*(pista.L+68))/pista.L)).toFixed(4)} 2`);
+}
+const meta = () => (vez + (parado ? .5 : Math.min(1, conta/(vez ? TEMPO.banner : TEMPO.logo))))/(fila.length+1);
+function pintaBarras(){ $$('#barras .b').forEach((b,k) => b.setAttribute('aria-current', k === vez)); if (parado){ pos = meta(); desenhaPista(); } }
 const pz = () => { const b = $('#barras .pz'); if (b){ b.innerHTML = `<svg viewBox="0 0 16 16"><path d="${pausado ? 'M3 1l11 7-11 7z' : 'M3 1h4v14H3zM9 1h4v14H9z'}"/></svg>`; b.setAttribute('aria-label', pausado ? 'Continuar destaques' : 'Pausar destaques'); } };
 function montaDestaques(){
   const nova = destaques.filter(noAr).slice(0,2), k = JSON.stringify(nova.map(d => [d, veiDe(d)])); if (k === chave) return; chave = k; fila = nova;
-  clearInterval(relogio); mostra(0); barras.hidden = !fila.length; const tinha = hero.classList.contains('temd'); hero.classList.toggle('temd', !!fila.length); if (tinha !== !!fila.length && hero.clientHeight) mede();
+  cancelAnimationFrame(relogio); pista = null; mostra(0); barras.hidden = !fila.length; const tinha = hero.classList.contains('temd'); hero.classList.toggle('temd', !!fila.length); if (tinha !== !!fila.length && hero.clientHeight) mede();
   if (!fila.length) return;
-  barras.innerHTML = [0,...fila].map((d,i) => `<button class="b" data-i="${i}" aria-label="${i ? 'Destaque ' + i + ': ' + CATS[d.cat][0] : 'Abertura'}"><i></i></button>`).join('') + (parado ? '' : '<button class="pz"></button>'); pz(); pintaBarras();
-  relogio = setInterval(() => {
-    if (tempo < FIM || pausado || document.hidden || ficha.open || $('#site').hidden || scrollY > innerHeight*.45 || dest.matches(':hover') && matchMedia('(hover:hover)').matches || dest.matches(':focus-within')) return;
+  barras.innerHTML = '<svg class="pista" aria-hidden="true"></svg>' + [0,...fila].map((d,i) => `<button class="b" data-i="${i}" aria-label="${i ? 'Destaque ' + i + ': ' + CATS[d.cat][0] : 'Abertura'}"></button>`).join('') + (parado ? '' : '<button class="pz"></button>'); pz(); pintaBarras();
+  let antes = 0;
+  const anda = ts => { relogio = requestAnimationFrame(anda); const dt = Math.min(60, ts - (antes || ts)); antes = ts;
+    if (tempo < FIM || ficha.open || $('#site').hidden || scrollY > innerHeight*.9) return;
+    const espera = pausado || scrollY > innerHeight*.45 || dest.matches(':hover') && matchMedia('(hover:hover)').matches || dest.matches(':focus-within');
     // na primeira volta o banner entra logo depois do logo
-    conta += 100; if (conta >= (vez ? TEMPO.banner : TEMPO.logo)) mostra((vez+1) % (fila.length+1)); pintaBarras(); }, 100);
-  conta = TEMPO.logo - 1500;
+    if (!espera){ conta += dt; if (conta >= (vez ? TEMPO.banner : TEMPO.logo)){ const prox = (vez+1) % (fila.length+1); mostra(prox); if (!prox) pos = 0; pintaBarras(); } }
+    const m = meta(), dif = m - pos; if (Math.abs(dif) > .0002){ pos += Math.abs(dif) > .02 ? dif*Math.min(1, dt/220) : dif; desenhaPista(); } };
+  if (!parado) relogio = requestAnimationFrame(anda);
+  conta = TEMPO.logo - 1500; pos = meta(); montaPista(); if (parado) pintaBarras();
 }
 barras.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('pz')){ pausado = !pausado; return pz(); } mostra(+b.dataset.i); pintaBarras(); };
 dest.addEventListener('click', e => { if (e.target.closest('a[href^="#carro-"]')) daVitrine = true; });
