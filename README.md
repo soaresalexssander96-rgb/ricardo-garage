@@ -4,6 +4,7 @@ Site no ar: https://ricardogarage.vercel.app (área do dono em `/#dono`).
 
 - `index.html`: o site e a área do dono
 - `api/foto.js`: entrega as fotos dos veículos
+- `api/carro.js`: link de cada veículo (`/carro/código`), com foto e nome no WhatsApp
 - `firestore.rules`: regras de segurança (copiar em Firebase > Firestore > Regras)
 
 ## Liberar um dono

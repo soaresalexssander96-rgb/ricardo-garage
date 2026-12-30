@@ -1,0 +1,182 @@
+[
+ {
+  "id": "corsa-sedan",
+  "tipo": "carro",
+  "marca": "Chevrolet",
+  "modelo": "Corsa Sedan",
+  "ano": "",
+  "cor": "Prata",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/corsa.jpg"
+  ],
+  "status": "venda",
+  "destino": "",
+  "criado": 1766000000000
+ },
+ {
+  "id": "gol-g4",
+  "tipo": "carro",
+  "marca": "Volkswagen",
+  "modelo": "Gol 2 portas",
+  "ano": "",
+  "cor": "Branco",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/gol4.jpg"
+  ],
+  "status": "venda",
+  "destino": "",
+  "criado": 1765913600000
+ },
+ {
+  "id": "gol-g5",
+  "tipo": "carro",
+  "marca": "Volkswagen",
+  "modelo": "Gol 4 portas",
+  "ano": "",
+  "cor": "Branco",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/gol5.jpg"
+  ],
+  "status": "venda",
+  "destino": "",
+  "criado": 1765827200000
+ },
+ {
+  "id": "parati",
+  "tipo": "carro",
+  "marca": "Volkswagen",
+  "modelo": "Parati",
+  "ano": "",
+  "cor": "Branca",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/parati.jpg"
+  ],
+  "status": "venda",
+  "destino": "",
+  "criado": 1765740800000
+ },
+ {
+  "id": "v-corsa",
+  "tipo": "carro",
+  "marca": "Chevrolet",
+  "modelo": "Corsa",
+  "ano": "",
+  "cor": "Vermelho",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/v0.jpg"
+  ],
+  "status": "vendido",
+  "destino": "Pato Branco, PR",
+  "criado": 1765654400000
+ },
+ {
+  "id": "v-celta-preto",
+  "tipo": "carro",
+  "marca": "Chevrolet",
+  "modelo": "Celta",
+  "ano": "2012",
+  "cor": "Preto",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/celta.jpg"
+  ],
+  "status": "vendido",
+  "destino": "Xanxerê, SC",
+  "criado": 1765568000000
+ },
+ {
+  "id": "v-celta-prata",
+  "tipo": "carro",
+  "marca": "Chevrolet",
+  "modelo": "Celta",
+  "ano": "2012",
+  "cor": "Prata",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/v2.jpg"
+  ],
+  "status": "vendido",
+  "destino": "",
+  "criado": 1765481600000
+ },
+ {
+  "id": "v-golf",
+  "tipo": "carro",
+  "marca": "Volkswagen",
+  "modelo": "Golf Flash",
+  "ano": "",
+  "cor": "Preto",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/v3.jpg"
+  ],
+  "status": "vendido",
+  "destino": "",
+  "criado": 1765395200000
+ },
+ {
+  "id": "v-celta-04",
+  "tipo": "carro",
+  "marca": "Chevrolet",
+  "modelo": "Celta",
+  "ano": "2004",
+  "cor": "Prata",
+  "km": 0,
+  "preco": 0,
+  "cambio": "",
+  "combustivel": "",
+  "descricao": "",
+  "opcionais": [],
+  "fotos": [
+   "img/v4.jpg"
+  ],
+  "status": "vendido",
+  "destino": "",
+  "criado": 1765308800000
+ }
+]
